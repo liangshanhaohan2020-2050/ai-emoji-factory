@@ -1,0 +1,45 @@
+# GitHub Actions: 在 Windows 上自动打包 .exe 并上传为 Artifact
+# 触发条件：push 到 main 分支，或手动触发
+
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python 3.11
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+        cache: 'pip'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install numpy opencv-python-headless Pillow PySide6 pyinstaller
+
+    - name: Build with PyInstaller
+      run: |
+        pyinstaller emoji_factory.spec
+
+    - name: Verify output exists
+      run: |
+        dir dist\AI表情包工厂\
+        if not exist "dist\AI表情包工厂\AI表情包工厂.exe" exit 1
+
+    - name: Upload EXE artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: AI表情包工厂-Windows-x64
+        path: dist/AI表情包工厂/
+        retention-days: 30
+        if-no-files-found: error

@@ -1,0 +1,6 @@
+# AI 表情包工厂 MVP 依赖
+# 注意：使用 opencv-python-headless 避免与 PySide6 的 Qt 插件冲突
+numpy>=1.24
+opencv-python-headless>=4.8
+Pillow>=10.0
+PySide6>=6.6
