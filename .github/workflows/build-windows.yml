@@ -34,8 +34,12 @@ jobs:
     - name: Verify output exists
       run: |
         dir dist\AI表情包工厂\
-        if not exist "dist\AI表情包工厂\AI表情包工厂.exe" exit 1
-
+    - name: Verify output exists
+      run: |
+        if (-not (Test-Path dist\AI表情包工厂\AI表情包工厂.exe)) {
+            Write-Error "构建产物未找到！"
+            exit 1
+          }
     - name: Upload EXE artifact
       uses: actions/upload-artifact@v4
       with:
